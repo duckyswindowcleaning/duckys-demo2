@@ -87,6 +87,22 @@ nav ul a:hover{text-decoration:underline;text-underline-offset:4px}
   .scrub .subs{margin-left:0}
 }
 
+/* Photo before/after slider */
+.cmp-sec{background:var(--butter);border-top:3px solid var(--navy)}
+.cmp-sec .lede{color:var(--navy-2);margin-bottom:1.8rem}
+.cmp{--pos:50%;position:relative;max-width:720px;margin:0 auto;aspect-ratio:4/5;border:3px solid var(--navy);border-radius:14px;overflow:hidden;background:var(--butter-soft);box-shadow:6px 6px 0 var(--navy);cursor:ew-resize;user-select:none;-webkit-user-select:none;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.cmp .cmp-before{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.cmp .tag{position:absolute;top:12px;z-index:2;padding:.3rem .8rem;border-radius:999px;font-size:.8rem;font-weight:700;background:var(--cream);color:var(--navy);border:2px solid var(--navy);pointer-events:none}
+.cmp .tag.l{left:12px}.cmp .tag.r{right:12px;background:var(--butter)}
+.cmp-line{position:absolute;z-index:3;top:0;bottom:0;left:var(--pos);width:4px;margin-left:-2px;background:var(--butter);box-shadow:0 0 0 2px var(--navy);pointer-events:none}
+.cmp-knob{position:absolute;z-index:4;top:50%;left:var(--pos);width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:var(--butter);color:var(--navy);border:3px solid var(--navy);display:grid;place-items:center;font-size:1.4rem;font-weight:700;line-height:1;cursor:grab}
+.cmp.drag .cmp-knob{cursor:grabbing;background:#fff}
+.cmp-knob:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--navy)}
+.cmp-note{display:none;max-width:720px;margin:1rem auto 0;font-weight:500;color:var(--navy)}
+.cmp-note.show{display:block}
+@media(min-width:600px){.cmp{aspect-ratio:4/3}}
+
 /* Services */
 .grid{display:grid;gap:1.2rem}
 @media(min-width:760px){.grid.two{grid-template-columns:1fr 1fr}}
@@ -324,6 +340,23 @@ footer svg{width:34px;height:34px;margin-bottom:.4rem}
   </div>
 </section>
 
+<section class="cmp-sec" id="real-results">
+  <div class="wrap">
+    <div class="rv">
+      <h2>Real windows, real results</h2>
+      <p class="lede">Drag the handle to compare the same window before and after a Ducky's visit.</p>
+    </div>
+    <div class="cmp rv" id="cmp" role="group" aria-label="Before and after photo comparison">
+      <img class="cmp-after" src="despues.jpg" alt="Window after cleaning" draggable="false">
+      <img class="cmp-before" src="antes.jpg" alt="Window before cleaning" draggable="false">
+      <span class="tag l">Before</span><span class="tag r">After</span>
+      <div class="cmp-line"></div>
+      <div class="cmp-knob" role="slider" tabindex="0" aria-label="Comparison position" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">↔</div>
+    </div>
+    <p class="cmp-note" id="cmp-note" role="alert">Couldn't load the photos. Make sure antes.jpg and despues.jpg are in the same folder as this file.</p>
+  </div>
+</section>
+
 <section id="reviews">
   <div class="wrap">
     <div class="rv"><h2>Neighbors say</h2></div>
@@ -404,6 +437,46 @@ document.querySelectorAll('.rv').forEach(el => io.observe(el));
   addEventListener('scroll', request, { passive: true });
   addEventListener('resize', request);
   update();
+})();
+
+// Photo before/after slider (pointer events: mouse, touch and pen)
+(function () {
+  const el = document.getElementById('cmp');
+  if (!el) return;
+  const knob = el.querySelector('.cmp-knob');
+  let dragging = false;
+  function setPos(pct) {
+    pct = Math.min(100, Math.max(0, pct));
+    el.style.setProperty('--pos', pct + '%');
+    knob.setAttribute('aria-valuenow', Math.round(pct));
+  }
+  function fromX(x) {
+    const r = el.getBoundingClientRect();
+    setPos((x - r.left) / r.width * 100);
+  }
+  el.addEventListener('pointerdown', e => {
+    dragging = true;
+    el.setPointerCapture(e.pointerId);
+    el.classList.add('drag');
+    // On touch, only move once the finger drags, so vertical scrolling never jumps the slider
+    if (e.pointerType !== 'touch' || e.target.closest('.cmp-knob')) fromX(e.clientX);
+  });
+  el.addEventListener('pointermove', e => { if (dragging) fromX(e.clientX); });
+  const end = () => { dragging = false; el.classList.remove('drag'); };
+  el.addEventListener('pointerup', end);
+  el.addEventListener('pointercancel', end);
+  knob.addEventListener('keydown', e => {
+    const v = parseFloat(knob.getAttribute('aria-valuenow'));
+    const step = e.shiftKey ? 20 : 5;
+    let n = null;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') n = v - step;
+    else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') n = v + step;
+    else if (e.key === 'Home') n = 0;
+    else if (e.key === 'End') n = 100;
+    if (n !== null) { e.preventDefault(); setPos(n); }
+  });
+  el.querySelectorAll('img').forEach(img =>
+    img.addEventListener('error', () => document.getElementById('cmp-note').classList.add('show')));
 })();
 
 // Before/after slider
