@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ducky's Window Cleaning · Austin, TX</title>
+<meta name="description" content="Residential and commercial window cleaning in Austin, Texas. Streak-free, inside and out. Get a free quote.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --butter:#F8E9A6; --butter-soft:#FCF3CB; --cream:#FBF6E8;
+  --navy:#14233F; --navy-2:#22365C; --ink:#2A2F3A; --sky:#CFE3EE;
+  --serif:'Fraunces',Georgia,'Times New Roman',serif;
+  --sans:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);color:var(--navy);line-height:1.1;font-weight:600}
+h2{font-size:clamp(2rem,6vw,3.2rem);margin-bottom:.6rem}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem}
+section{padding:4.5rem 0}
+.lede{max-width:52ch;font-size:1.08rem;color:#4a5160;margin-bottom:2.2rem}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px;border-radius:6px}
+
+/* Nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(251,246,232,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(20,35,63,.12)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:.5rem;font-family:var(--serif);font-weight:800;font-size:1.2rem;color:var(--navy);text-decoration:none}
+.brand svg{width:34px;height:34px}
+nav ul{display:flex;gap:1.4rem;list-style:none;font-size:.95rem;font-weight:500}
+nav ul a{text-decoration:none}
+nav ul a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:700px){nav ul{display:none}}
+
+/* Buttons */
+.btn{display:inline-block;background:var(--navy);color:var(--butter);font-weight:700;font-size:1.05rem;padding:1rem 1.8rem;border-radius:999px;text-decoration:none;border:2px solid var(--navy);cursor:pointer;font-family:var(--sans);transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:4px 4px 0 var(--butter);background:var(--navy-2)}
+.btn.ghost{background:transparent;color:var(--navy)}
+.btn.ghost:hover{background:var(--butter);box-shadow:4px 4px 0 var(--navy)}
+
+/* Hero */
+.hero{background:var(--butter);position:relative;overflow:hidden;padding:4rem 0 0;border-bottom:3px solid var(--navy)}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 75% 85%,rgba(255,255,255,.28) 0 7deg,transparent 7deg 15deg);pointer-events:none}
+.hero .wrap{position:relative;display:grid;gap:2rem;align-items:end}
+.hero-copy{padding-bottom:2.5rem}
+.hero h1{font-size:clamp(2.6rem,9vw,5.2rem);font-weight:800;letter-spacing:-.02em;margin-bottom:1rem}
+.hero h1 em{font-weight:400}
+.hero p{font-size:1.15rem;max-width:36ch;margin-bottom:1.8rem;color:var(--navy-2)}
+.hero .cta{display:flex;gap:.8rem;flex-wrap:wrap}
+.window{justify-self:center;width:min(300px,78%);position:relative;margin-bottom:-4px}
+.window svg{display:block;width:100%;height:auto}
+.duck-hero{animation:bob 4s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media(min-width:820px){.hero .wrap{grid-template-columns:1.2fr .8fr}.hero{padding-top:5rem}}
+
+/* Services */
+.grid{display:grid;gap:1.2rem}
+@media(min-width:760px){.grid.two{grid-template-columns:1fr 1fr}}
+.card{background:#fff;border:2px solid var(--navy);border-radius:18px 18px 18px 4px;padding:1.6rem;box-shadow:5px 5px 0 var(--butter)}
+.card h3{font-size:1.5rem;margin-bottom:.4rem}
+.card ul{list-style:none;margin-top:.8rem;font-size:.95rem}
+.card li{padding:.35rem 0;border-top:1px dashed rgba(20,35,63,.25)}
+.chips{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.8rem}
+.chip{background:var(--butter);border:2px solid var(--navy);border-radius:999px;padding:.5rem 1.1rem;font-weight:500;font-size:.95rem}
+
+/* Before/after */
+.ba-sec{background:var(--navy);color:var(--cream)}
+.ba-sec h2{color:var(--butter)}
+.ba-sec .lede{color:#cbd3e3}
+.ba{position:relative;max-width:720px;margin:0 auto;aspect-ratio:4/3;border:3px solid var(--butter);border-radius:14px;overflow:hidden;user-select:none;touch-action:pan-y;background:#000}
+.ba .layer{position:absolute;inset:0}
+.ba svg{width:100%;height:100%;display:block}
+.ba .dirty{clip-path:inset(0 calc(100% - var(--pos,50%)) 0 0)}
+.ba .tag{position:absolute;top:12px;padding:.3rem .8rem;border-radius:999px;font-size:.8rem;font-weight:700;background:var(--cream);color:var(--navy)}
+.ba .tag.l{left:12px}.ba .tag.r{right:12px;background:var(--butter)}
+.ba .handle{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:4px;margin-left:-2px;background:var(--butter);pointer-events:none}
+.ba .handle::after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:var(--butter);color:var(--navy);display:grid;place-items:center;font-size:1.3rem;font-weight:700;border:3px solid var(--navy)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba:focus-within .handle::after{outline:3px solid #fff}
+
+/* Testimonials */
+.quote{background:var(--butter-soft);border-left:6px solid var(--navy);border-radius:4px 18px 18px 4px;padding:1.5rem}
+.quote p{font-family:var(--serif);font-size:1.18rem;font-style:italic;color:var(--navy);margin-bottom:.9rem}
+.quote small{font-weight:700;color:var(--navy-2)}
+.stars{color:#C99A06;letter-spacing:2px;margin-bottom:.4rem}
+@media(min-width:900px){.grid.three{grid-template-columns:repeat(3,1fr)}}
+
+/* Contact */
+.contact{background:var(--butter)}
+.contact .wrap{display:grid;gap:2.5rem}
+@media(min-width:820px){.contact .wrap{grid-template-columns:.9fr 1.1fr;align-items:start}}
+.info p{margin:.4rem 0;font-size:1.05rem}
+.info strong{font-family:var(--serif);font-size:1.15rem;color:var(--navy)}
+form{background:var(--cream);border:2px solid var(--navy);border-radius:18px;padding:1.6rem;box-shadow:6px 6px 0 var(--navy)}
+label{display:block;font-weight:700;font-size:.9rem;color:var(--navy);margin:0 0 .3rem}
+.f{margin-bottom:1rem}
+input,select,textarea{width:100%;font:inherit;font-size:1rem;padding:.8rem .9rem;border:2px solid var(--navy);border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+.row{display:grid;gap:1rem}
+@media(min-width:520px){.row{grid-template-columns:1fr 1fr}}
+form .btn{width:100%}
+.ok{display:none;margin-top:1rem;padding:1rem;border-radius:10px;background:var(--navy);color:var(--butter);font-weight:500}
+.ok.show{display:block}
+
+footer{background:var(--navy);color:#cbd3e3;text-align:center;padding:2rem 1rem;font-size:.9rem}
+footer svg{width:34px;height:34px;margin-bottom:.4rem}
+
+/* Scroll reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.duck-hero{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- Duck symbol (brand mark) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="duck" viewBox="0 0 64 64">
+    <path d="M10 40c0-9 7-14 15-14h6c0-8 4-14 11-14s11 5 11 11c0 4-2 6-4 8 6 2 9 6 9 11 0 8-8 14-22 14S10 50 10 40z" fill="#F8E9A6" stroke="#14233F" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M43 22l11 3-10 5z" fill="#E9A23B" stroke="#14233F" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="41" cy="20" r="2.2" fill="#14233F"/>
+    <path d="M22 42c4 5 12 5 17 0" fill="none" stroke="#14233F" stroke-width="2.5" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><svg><use href="#duck"/></svg>Ducky's</a>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#quote">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-copy">
+      <h1>Clear views,<br><em>spotless</em> windows.</h1>
+      <p>Window cleaning for Austin homes and businesses. Inside, outside, streak-free.</p>
+      <div class="cta">
+        <a class="btn" href="#quote">Get a Free Quote</a>
+        <a class="btn ghost" href="#results">See the difference</a>
+      </div>
+    </div>
+    <div class="window" aria-hidden="true">
+      <svg viewBox="0 0 300 340">
+        <path d="M20 330V130a130 130 0 0 1 260 0v200z" fill="#14233F"/>
+        <path d="M38 322V132a112 112 0 0 1 224 0v190z" fill="#CFE3EE"/>
+        <path d="M60 140q40-40 90-50M80 250l70-90" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".6"/>
+        <path d="M150 20v302M38 190h224" stroke="#14233F" stroke-width="8"/>
+        <rect x="10" y="318" width="280" height="20" rx="4" fill="#14233F"/>
+        <g class="duck-hero"><use href="#duck" x="168" y="236" width="100" height="100"/></g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section id="services">
+  <div class="wrap">
+    <div class="rv">
+      <h2>What we clean</h2>
+      <p class="lede">Careful, insured, and on time. We bring our own water-fed poles, squeegees, and shoe covers.</p>
+    </div>
+    <div class="grid two">
+      <article class="card rv">
+        <h3>Homes</h3>
+        <p>Windows, sliding doors, screens, and tracks for houses, condos, and apartments.</p>
+        <ul><li>One-time or recurring visits</li><li>Move-in and move-out cleaning</li><li>Hard-water spot removal</li></ul>
+      </article>
+      <article class="card rv">
+        <h3>Businesses</h3>
+        <p>Storefronts, offices, and restaurants that need to look open and inviting.</p>
+        <ul><li>Weekly, biweekly, or monthly plans</li><li>Early-morning scheduling</li><li>Invoicing for multiple locations</li></ul>
+      </article>
+    </div>
+    <div class="chips rv">
+      <span class="chip">Exterior windows</span>
+      <span class="chip">Interior windows</span>
+      <span class="chip">Screens &amp; tracks</span>
+      <span class="chip">Storefront glass</span>
+    </div>
+  </div>
+</section>
+
+<section class="ba-sec" id="results">
+  <div class="wrap">
+    <div class="rv">
+      <h2>Drag to see the difference</h2>
+      <p class="lede">Left: a year of Austin dust and pollen. Right: after a Ducky's visit.</p>
+    </div>
+    <div class="ba rv" id="ba" style="--pos:50%">
+      <div class="layer clean">
+        <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ED0F0"/><stop offset="1" stop-color="#E8F4FB"/></linearGradient></defs>
+          <rect width="400" height="300" fill="url(#sk)"/>
+          <circle cx="300" cy="70" r="28" fill="#FFF3B8"/>
+          <ellipse cx="110" cy="80" rx="46" ry="14" fill="#fff"/><ellipse cx="140" cy="70" rx="30" ry="12" fill="#fff"/>
+          <path d="M0 240q80-50 160-10t240-30v100H0z" fill="#8DB88B"/>
+          <path d="M60 0l-30 300M150 0l-10 300" stroke="#fff" stroke-width="14" opacity=".28"/>
+          <rect x="0" y="0" width="400" height="300" fill="none" stroke="#14233F" stroke-width="14"/>
+          <path d="M200 0v300M0 150h400" stroke="#14233F" stroke-width="10"/>
+        </svg>
+        <span class="tag r">After</span>
+      </div>
+      <div class="layer dirty">
+        <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <filter id="bl"><feGaussianBlur stdDeviation="2.5"/></filter>
+            <radialGradient id="g1"><stop offset="0" stop-color="#7a6a4a" stop-opacity=".7"/><stop offset="1" stop-color="#7a6a4a" stop-opacity="0"/></radialGradient>
+          </defs>
+          <rect width="400" height="300" fill="#B9B3A0"/>
+          <g filter="url(#bl)" opacity=".75">
+            <circle cx="300" cy="70" r="26" fill="#d9d2ae"/>
+            <ellipse cx="110" cy="80" rx="46" ry="14" fill="#cfc9b5"/>
+            <path d="M0 240q80-50 160-10t240-30v100H0z" fill="#7c8a6b"/>
+          </g>
+          <rect width="400" height="300" fill="#8a7c5c" opacity=".4"/>
+          <circle cx="70" cy="60" r="70" fill="url(#g1)"/><circle cx="330" cy="240" r="90" fill="url(#g1)"/><circle cx="210" cy="170" r="60" fill="url(#g1)"/>
+          <g fill="#5e5238" opacity=".55">
+            <circle cx="40" cy="120" r="3"/><circle cx="90" cy="200" r="4"/><circle cx="150" cy="40" r="3"/><circle cx="250" cy="110" r="4"/><circle cx="320" cy="170" r="3"/><circle cx="360" cy="50" r="4"/><circle cx="120" cy="260" r="3"/><circle cx="280" cy="270" r="4"/><circle cx="180" cy="130" r="2.5"/><circle cx="60" cy="280" r="3"/>
+          </g>
+          <path d="M30 20q6 90 2 150M250 0q-4 70 4 140M340 100q-3 60 0 120" stroke="#6b5e42" stroke-width="5" opacity=".35" stroke-linecap="round"/>
+          <rect x="0" y="0" width="400" height="300" fill="none" stroke="#14233F" stroke-width="14"/>
+          <path d="M200 0v300M0 150h400" stroke="#14233F" stroke-width="10"/>
+        </svg>
+        <span class="tag l">Before</span>
+      </div>
+      <div class="handle"></div>
+      <input type="range" min="0" max="100" value="50" aria-label="Before and after slider">
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <div class="rv"><h2>Neighbors say</h2></div>
+    <!-- Replace these sample reviews with real ones from your customers -->
+    <div class="grid three" style="margin-top:1.6rem">
+      <figure class="quote rv"><div class="stars" aria-label="5 stars">★★★★★</div><p>“Our storefront looks brand new. They were in and out before we opened.”</p><small>Maria G., café owner, East Austin</small></figure>
+      <figure class="quote rv"><div class="stars" aria-label="5 stars">★★★★★</div><p>“Never seen our sliding doors this clear. Friendly, on time, and tidy.”</p><small>Jason T., homeowner, Zilker</small></figure>
+      <figure class="quote rv"><div class="stars" aria-label="5 stars">★★★★★</div><p>“We signed up for monthly visits after the first one. Worth every penny.”</p><small>Priya S., office manager, Downtown</small></figure>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="quote">
+  <div class="wrap">
+    <div class="info rv">
+      <h2>Get a free quote</h2>
+      <p class="lede" style="color:var(--navy-2)">Tell us about your windows. We reply within one business day.</p>
+      <p><strong>Phone</strong><br><a href="tel:+15125550123">(512) 555-0123</a></p>
+      <p><strong>Email</strong><br><a href="mailto:hello@duckyswindows.com">hello@duckyswindows.com</a></p>
+      <p><strong>Service area</strong><br>Austin, TX and nearby neighborhoods</p>
+    </div>
+    <form id="form" class="rv" novalidate>
+      <div class="row">
+        <div class="f"><label for="n">Name</label><input id="n" name="name" autocomplete="name" required></div>
+        <div class="f"><label for="p">Phone</label><input id="p" name="phone" type="tel" autocomplete="tel" required></div>
+      </div>
+      <div class="f"><label for="e">Email</label><input id="e" name="email" type="email" autocomplete="email" required></div>
+      <div class="f"><label for="s">Service</label>
+        <select id="s" name="service"><option>Home windows</option><option>Business windows</option><option>Exterior only</option><option>Interior only</option><option>Inside and out</option></select></div>
+      <div class="f"><label for="m">Message</label><textarea id="m" name="message" placeholder="Number of windows, floors, anything we should know"></textarea></div>
+      <button class="btn" type="submit">Send my request</button>
+      <div class="ok" id="ok" role="status">Thanks! We got your request and will reply within one business day.</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <svg><use href="#duck"/></svg>
+  <div>Ducky's Window Cleaning · Austin, Texas</div>
+  <div>© <span id="yr"></span> Ducky's. All rights reserved.</div>
+</footer>
+
+<script>
+// Scroll reveal
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}), { threshold: .15 });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+// Before/after slider
+const ba = document.getElementById('ba');
+ba.querySelector('input').addEventListener('input', e => ba.style.setProperty('--pos', e.target.value + '%'));
+
+// Contact form (demo: connect to Formspree, Netlify Forms, or your backend)
+document.getElementById('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target;
+  if (!f.checkValidity()) { f.reportValidity(); return; }
+  document.getElementById('ok').classList.add('show');
+  f.reset();
+});
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
